@@ -1,0 +1,1206 @@
+{
+	"info": {
+		"_postman_id": "currency-api-collection",
+		"name": "CurrencyApi - Prueba Técnica",
+		"description": "Colección completa de endpoints para la API de Usuarios, Direcciones y Conversión de Divisas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Crear Usuario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Emanuel Toppi\",\n  \"email\": \"emanuel@test.com\",\n  \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Crea un nuevo usuario con nombre, email y password"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Usuario",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Antonio Ramirez\",\n  \"email\": \"aramirez@test.com\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Crea un segundo usuario de prueba"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todos los Usuarios",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Obtiene la lista completa de usuarios"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Usuarios Activos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users?isActive=true",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							],
+							"query": [
+								{
+									"key": "isActive",
+									"value": "true"
+								}
+							]
+						},
+						"description": "Filtra usuarios activos"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Usuarios Inactivos",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users?isActive=false",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							],
+							"query": [
+								{
+									"key": "isActive",
+									"value": "false"
+								}
+							]
+						},
+						"description": "Filtra usuarios inactivos"
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Usuario por ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"1"
+							]
+						},
+						"description": "Obtiene un usuario específico por su ID"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Usuario",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Camila Gonzalez\",\n  \"email\": \"cgonzalez@test.com\",\n  \"isActive\": true\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"1"
+							]
+						},
+						"description": "Actualiza los datos de un usuario existente"
+					},
+					"response": []
+				},
+				{
+					"name": "Desactivar Usuario",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"isActive\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"2"
+							]
+						},
+						"description": "Desactiva un usuario"
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Usuario",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"3"
+							]
+						},
+						"description": "Elimina un usuario permanentemente"
+					},
+					"response": []
+				}
+			],
+			"description": "Operaciones CRUD para usuarios"
+		},
+		{
+			"name": "Addresses",
+			"item": [
+				{
+					"name": "Crear Dirección para Usuario 1",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"street\": \"Calle Falsa 123\",\n  \"city\": \"Asunción\",\n  \"country\": \"Paraguay\",\n  \"zipCode\": \"9999\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/1/addresses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"1",
+								"addresses"
+							]
+						},
+						"description": "Crea una dirección asociada al usuario 1"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Segunda Dirección para Usuario 1",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"street\": \"Avenida Eusebio Ayala 456\",\n  \"city\": \"Asunción\",\n  \"country\": \"Paraguay\",\n  \"zipCode\": \"1234\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/1/addresses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"1",
+								"addresses"
+							]
+						},
+						"description": "Crea una segunda dirección para el mismo usuario"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Dirección sin ZipCode",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"street\": \"Ruta 2 Km 15\",\n  \"city\": \"Ciudad del Este\",\n  \"country\": \"Paraguay\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/1/addresses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"1",
+								"addresses"
+							]
+						},
+						"description": "Crea dirección sin código postal (opcional)"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Direcciones del Usuario 1",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/1/addresses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"1",
+								"addresses"
+							]
+						},
+						"description": "Obtiene todas las direcciones del usuario 1"
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Dirección",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"street\": \"Calle Actualizada 999\",\n  \"city\": \"Asunción\",\n  \"country\": \"Paraguay\",\n  \"zipCode\": \"0000\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/addresses/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"addresses",
+								"1"
+							]
+						},
+						"description": "Actualiza una dirección existente"
+					},
+					"response": []
+				},
+				{
+					"name": "Eliminar Dirección",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/addresses/3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"addresses",
+								"3"
+							]
+						},
+						"description": "Elimina una dirección específica"
+					},
+					"response": []
+				},
+				{
+					"name": "Intentar Crear Dirección para Usuario Inexistente",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"street\": \"Calle Test\",\n  \"city\": \"Test City\",\n  \"country\": \"Test Country\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/9999/addresses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"9999",
+								"addresses"
+							]
+						},
+						"description": "Debe retornar 404 Not Found"
+					},
+					"response": []
+				}
+			],
+			"description": "Operaciones CRUD para direcciones asociadas a usuarios"
+		},
+		{
+			"name": "Currencies",
+			"item": [
+				{
+					"name": "Crear Moneda Base - PYG",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"PYG\",\n  \"name\": \"Guaraní Paraguayo\",\n  \"rateToBase\": 1.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currencies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currencies"
+							]
+						},
+						"description": "Crea la moneda base PYG con tasa 1.0"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Moneda - USD",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"USD\",\n  \"name\": \"US Dollar\",\n  \"rateToBase\": 7300\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currencies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currencies"
+							]
+						},
+						"description": "Crea USD con tasa de conversión a PYG"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Moneda - EUR",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"EUR\",\n  \"name\": \"Euro\",\n  \"rateToBase\": 8000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currencies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currencies"
+							]
+						},
+						"description": "Crea EUR con tasa de conversión"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Moneda - BRL",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"BRL\",\n  \"name\": \"Real Brasileño\",\n  \"rateToBase\": 1400\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currencies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currencies"
+							]
+						},
+						"description": "Crea Real Brasileño"
+					},
+					"response": []
+				},
+				{
+					"name": "Crear Moneda - ARS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"ARS\",\n  \"name\": \"Peso Argentino\",\n  \"rateToBase\": 8\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currencies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currencies"
+							]
+						},
+						"description": "Crea Peso Argentino"
+					},
+					"response": []
+				},
+				{
+					"name": "Listar Todas las Monedas",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/currencies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currencies"
+							]
+						},
+						"description": "Obtiene todas las monedas registradas"
+					},
+					"response": []
+				}
+			],
+			"description": "Gestión de monedas"
+		},
+		{
+			"name": "Currency Conversion",
+			"item": [
+				{
+					"name": "Convertir USD a PYG",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fromCurrencyCode\": \"USD\",\n  \"toCurrencyCode\": \"PYG\",\n  \"amount\": 100\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency/convert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency",
+								"convert"
+							]
+						},
+						"description": "Convierte 100 USD a PYG"
+					},
+					"response": []
+				},
+				{
+					"name": "Convertir PYG a USD",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fromCurrencyCode\": \"PYG\",\n  \"toCurrencyCode\": \"USD\",\n  \"amount\": 700000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency/convert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency",
+								"convert"
+							]
+						},
+						"description": "Convierte 700,000 PYG a USD"
+					},
+					"response": []
+				},
+				{
+					"name": "Convertir USD a EUR",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fromCurrencyCode\": \"USD\",\n  \"toCurrencyCode\": \"EUR\",\n  \"amount\": 1000\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency/convert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency",
+								"convert"
+							]
+						},
+						"description": "Convierte USD a EUR"
+					},
+					"response": []
+				},
+				{
+					"name": "Convertir BRL a ARS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fromCurrencyCode\": \"BRL\",\n  \"toCurrencyCode\": \"ARS\",\n  \"amount\": 500\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency/convert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency",
+								"convert"
+							]
+						},
+						"description": "Convierte Real Brasileño a Peso Argentino"
+					},
+					"response": []
+				},
+				{
+					"name": "Convertir con Decimales",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fromCurrencyCode\": \"USD\",\n  \"toCurrencyCode\": \"PYG\",\n  \"amount\": 25.50\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency/convert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency",
+								"convert"
+							]
+						},
+						"description": "Prueba conversión con montos decimales"
+					},
+					"response": []
+				}
+			],
+			"description": "Conversiones entre diferentes monedas"
+		},
+		{
+			"name": "Validations & Errors",
+			"item": [
+				{
+					"name": "Sin API Key (401)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Debe retornar 401 - API Key missing"
+					},
+					"response": []
+				},
+				{
+					"name": "API Key Incorrecta (401)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "invalid-key",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Debe retornar 401 - Invalid API Key"
+					},
+					"response": []
+				},
+				{
+					"name": "Usuario Email Inválido (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Debe retornar 400 - Invalid email format"
+					},
+					"response": []
+				},
+				{
+					"name": "Usuario Password Corto (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test\",\n  \"email\": \"test@test.com\",\n  \"password\": \"123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Debe retornar 400 - Password must be at least 6 characters"
+					},
+					"response": []
+				},
+				{
+					"name": "Email Duplicado (409)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Otro Usuario\",\n  \"email\": \"emanuel@test.com\",\n  \"password\": \"123456\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Debe retornar 409 - Email already exists (ejecutar después de crear emanuel@test.com)"
+					},
+					"response": []
+				},
+				{
+					"name": "Dirección sin Campos Obligatorios (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"street\": \"\",\n  \"city\": \"\",\n  \"country\": \"\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/users/1/addresses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"1",
+								"addresses"
+							]
+						},
+						"description": "Debe retornar 400 - Required fields validation"
+					},
+					"response": []
+				},
+				{
+					"name": "Moneda RateToBase Inválido (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"code\": \"XXX\",\n  \"name\": \"Test Currency\",\n  \"rateToBase\": -1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currencies",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currencies"
+							]
+						},
+						"description": "Debe retornar 400 - Rate must be greater than 0"
+					},
+					"response": []
+				},
+				{
+					"name": "Conversión Amount Negativo (400)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fromCurrencyCode\": \"USD\",\n  \"toCurrencyCode\": \"PYG\",\n  \"amount\": -100\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency/convert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency",
+								"convert"
+							]
+						},
+						"description": "Debe retornar 400 - Amount must be greater than 0"
+					},
+					"response": []
+				},
+				{
+					"name": "Conversión Moneda Inexistente (404)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fromCurrencyCode\": \"XXX\",\n  \"toCurrencyCode\": \"YYY\",\n  \"amount\": 100\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/currency/convert",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"currency",
+								"convert"
+							]
+						},
+						"description": "Debe retornar 404 - Currency codes not found"
+					},
+					"response": []
+				},
+				{
+					"name": "Usuario No Existe (404)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/users/9999",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"users",
+								"9999"
+							]
+						},
+						"description": "Debe retornar 404 - User not found"
+					},
+					"response": []
+				}
+			],
+			"description": "Casos de prueba para validaciones y manejo de errores"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5251",
+			"type": "string"
+		},
+		{
+			"key": "api_key",
+			"value": "test-api-key-12345",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,39 @@
+# Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio
+.vs/
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+
+# NuGet
+project.lock.json
+project.fragment.lock.json
+artifacts/
+*.nupkg
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
